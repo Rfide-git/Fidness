@@ -1,74 +1,99 @@
 # Fidness
-Proyecto Fidness del curso Programación Cliente/Servidor.
-Autor: Ramón Enrique Rodríguez Núñez 
-# Descripción
-Agregar implementación inicial de Fidness para el Avance 2
-## Funcionalidades implementadas
-- Iniciar sesión con un usuario previamente registrado. 
-- Validar campos obligatorios y credenciales.
-- Registrar ejercicios con nombre, categoría, descripción e instrucciones.
-- Consultar el catálogo de ejercicios.
-- Filtrar ejercicios por categoría.
-- Actualizar la consulta para mostrar nuevos registros.
-- Consultar la información completa de un ejercicio.
-- Cerrar sesión y regresar a la pantalla de acceso.
 
-Estas funciones corresponden a las historias HU01, HU02, HU03 y HU04
+Proyecto final del curso Programación Cliente-Servidor Concurrente.
 
-## Tecnologías y conceptos utilizados
+**Estudiante:** Ramón Enrique Rodríguez Núñez  
+**Universidad:** Universidad Fidélitas
+
+## Descripción
+
+Fidness es una aplicación de escritorio desarrollada en Java para la gestión de ejercicios y rutinas de gimnasio. Permite a los usuarios consultar información sobre los ejercicios, conocer sus instrucciones y crear rutinas personalizadas.
+
+La aplicación utiliza una arquitectura cliente-servidor mediante sockets e hilos, con una base de datos MySQL para almacenar la información.
+
+## Funcionalidades
+
+- Inicio y cierre de sesión.
+- Validación de campos y credenciales.
+- Registro de ejercicios.
+- Consulta de ejercicios por categoría.
+- Visualización de descripciones e instrucciones.
+- Creación de rutinas personalizadas.
+- Consulta de rutinas guardadas.
+- Exportación de rutinas a archivos TXT.
+
+## Tecnologías utilizadas
+
 - Java.
-- NetBeans IDE.
+- Apache NetBeans IDE.
 - Java Swing.
-- Clases y objetos.
-- Herencia mediante `Usuario extends Persona`.
-- Polimorfismo mediante `mostrarInformacion()`.
-- Excepción personalizada `DatosInvalidosException`.
-- Colecciones `ArrayList`.
-## Clases principales
-| Clase | Responsabilidad |
-|---|---|
-| Persona | Contiene el nombre y define el método mostrarInformacion(). |
-| Usuario | Almacena las credenciales y valida el acceso. |
-| Categoria | Representa un tipo de ejercicio. |
-| Ejercicio | Almacena la información y las instrucciones del ejercicio. |
-| Gimnasio | Administra usuarios, categorías y ejercicios. |
-| DatosInvalidosException | Informa cuando faltan datos obligatorios. |
-## Ventanas
+- MySQL.
+- JDBC.
+- Sockets.
+- Multihilos.
+- Manejo de archivos.
 
-- **VentanaInicioSesion:** solicita usuario y contraseña.
-- **VentanaMenuPrincipal:** muestra las opciones disponibles.
-- **VentanaRegistrarEjercicio:** permite registrar ejercicios.
-- **VentanaConsultarEjercicio:** permite consultar, filtrar y actualizar el catálogo.
-- **VentanaDetalleEjercicio:** muestra la información del ejercicio seleccionado.
-## Cómo ejecutar el proyecto
+## Estructura del proyecto
+
+### ClienteFidness
+
+Contiene las interfaces gráficas, las clases del modelo y la comunicación con el servidor.
+
+### ServidorFidness
+
+Se encarga de recibir las solicitudes de los clientes, administrar las sesiones y realizar las operaciones con la base de datos.
+
+### Fidness.sql
+
+Contiene las instrucciones necesarias para crear la base de datos, las tablas y los registros iniciales.
+
+## Base de datos
+
+La base de datos se llama `fidness` y contiene las siguientes tablas:
+
+- usuarios
+- categorias
+- ejercicios
+- rutinas
+- rutina_ejercicio
+
+## Requisitos
+
+- JDK 23.
+- Apache NetBeans IDE.
+- MySQL Server 8.0.
+- MySQL Workbench.
+- MySQL Connector/J (incluido en la carpeta lib del servidor).
+
+## Instrucciones de ejecución
 
 1. Descargar el repositorio.
-2. Si se descargó, extraer su contenido.
-3. Abrir NetBeans.
-4. Seleccionar **File > Open Project**.
-5. Abrir la carpeta que contiene `build.xml` y `nbproject`.
-6. Comprobar que el proyecto tenga configurado un JDK compatible.
-7. En **Properties > Run**, seleccionar `fidness.VentanaInicioSesion` como clase principal.
-8. Ejecutar el proyecto.
-Las ventanas de registro, consulta y detalle deben abrirse desde el menú para recibir los datos compartidos del gimnasio.
-## Usuario de demostración
+2. Abrir MySQL Workbench.
+3. Ejecutar el archivo `Fidness.sql`.
+4. Abrir los proyectos ClienteFidness y ServidorFidness en NetBeans.
+5. Ejecutar `VentanaServidor.java`.
+6. Ingresar la contraseña del usuario root de MySQL.
+7. Presionar el botón Iniciar servidor.
+8. Ejecutar `VentanaInicioSesion.java` del proyecto ClienteFidness.
+9. Iniciar sesión con el usuario de prueba.
 
-| Dato | Valor |
-|---|---|
-| Usuario | `fidelitas` |
-| Contraseña | `1234` |
+## Usuario de prueba
 
-## Uso de la aplicación
+- Usuario: fidelitas
+- Contraseña: 1234
 
-1. Iniciar sesión.
-2. Seleccionar **Registrar Ejercicio**.
-3. Completar nombre, categoría, descripción e instrucciones.
-4. Presionar **Guardar**.
-5. Abrir **Consultar Ejercicio** desde el menú.
-6. Seleccionar una categoría o consultar todos los ejercicios.
-7. Seleccionar un ejercicio y presionar **Ver Detalle**.
-8. Si la consulta estaba abierta al registrar otro ejercicio, presionar **Actualizar**.
-## Funcionalidades pendientes
+## Configuración de conexión
 
-- **HU05:** crear rutinas, agregar y quitar ejercicios y asociarlas al usuario.
-- **HU06:** consultar las rutinas del usuario y exportarlas a un archivo de texto.
+- Servidor: localhost
+- Puerto del servidor: 5000
+- Puerto de MySQL: 3306
+- Base de datos: fidness
+
+## Mejoras respecto al Avance 2
+
+- Separación del proyecto en cliente y servidor.
+- Implementación de comunicación mediante sockets.
+- Atención de clientes mediante hilos.
+- Almacenamiento de información en MySQL.
+- Implementación de sesiones de usuario.
+- Creación y exportación de rutinas personalizadas.
